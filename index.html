@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Système de facturation interactif en JavaScript avec calculs automatiques">
+    <link rel="stylesheet" href="index.css">
+    <title>Système de Facturation - Portfolio Mathis DABIN</title>
+</head>
+<body>
+    <main class="main-container">
+        <div class="page-header">
+            <h1>Système de Facturation</h1>
+            <p class="page-subtitle">Calculez automatiquement vos factures avec précision</p>
+        </div>
+
+        <div class="invoice-card">
+            <div class="invoice-header">
+                <h2>Nouvelle Facture</h2>
+                <div class="invoice-info">
+                    <span class="invoice-number">N° <strong>F-2024-001</strong></span>
+                    <span class="invoice-date" id="currentDate"></span>
+                </div>
+            </div>
+
+            <div class="client-section">
+                <h3>Informations client</h3>
+                <div class="client-fields">
+                    <div class="client-field">
+                        <label for="clientName">Nom / Société</label>
+                        <input type="text" id="clientName" placeholder="Nom du client">
+                    </div>
+                    <div class="client-field">
+                        <label for="clientEmail">Email</label>
+                        <input type="email" id="clientEmail" placeholder="email@exemple.com">
+                    </div>
+                    <div class="client-field client-field-full">
+                        <label for="clientAddress">Adresse</label>
+                        <input type="text" id="clientAddress" placeholder="Adresse complète">
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="invoice-table">
+                    <thead>
+                        <tr>
+                            <th class="col-article">Article</th>
+                            <th class="col-price">Prix unitaire</th>
+                            <th class="col-quantity">Quantité</th>
+                            <th class="col-result">Total</th>
+                            <th class="col-actions"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoiceBody">
+                    </tbody>
+                    <tfoot>
+                        <tr class="add-row">
+                            <td colspan="5">
+                                <button type="button" id="btnAddRow" class="btn-add">
+                                    <span class="btn-icon">+</span>
+                                    Ajouter un article
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="total-row">
+                            <td colspan="3" class="total-label"><strong>Total HT</strong></td>
+                            <td colspan="2">
+                                <span class="total-value" id="totalHT">0,00 €</span>
+                            </td>
+                        </tr>
+                        <tr class="total-row tva-row">
+                            <td colspan="2" class="total-label">
+                                <strong>TVA</strong>
+                            </td>
+                            <td>
+                                <select id="tvaRate" class="tva-select">
+                                    <option value="0">0 %</option>
+                                    <option value="5.5">5,5 %</option>
+                                    <option value="10">10 %</option>
+                                    <option value="20" selected>20 %</option>
+                                </select>
+                            </td>
+                            <td colspan="2">
+                                <span class="total-value tva-value" id="totalTVA">0,00 €</span>
+                            </td>
+                        </tr>
+                        <tr class="total-row ttc-row">
+                            <td colspan="3" class="total-label"><strong>Total TTC</strong></td>
+                            <td colspan="2">
+                                <span class="total-value ttc-value" id="totalTTC">0,00 €</span>
+                            </td>
+                        </tr>
+                        <tr class="action-row">
+                            <td colspan="5" class="calculate-cell">
+                                <button type="button" id="btnReset" class="btn-reset">
+                                    <span class="btn-icon">↻</span>
+                                    Réinitialiser
+                                </button>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
